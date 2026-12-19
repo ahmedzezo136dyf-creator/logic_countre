@@ -1,0 +1,959 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UP / DOWN Counter Presentation</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cyan: #42e8f5;
+    --blue: #5794ff;
+    --bg: #071426;
+    --card: #122a45;
+    --text: #f4f8ff;
+    --muted: #b6c9df;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, #153d60 0, transparent 35%),
+        radial-gradient(circle at 90% 85%, #123a50 0, transparent 30%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 65px;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 17, 32, .94);
+    border-bottom: 1px solid #42e8f544;
+    z-index: 10;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    color: var(--cyan);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.counter {
+    color: var(--muted);
+}
+
+.progress {
+    position: fixed;
+    top: 65px;
+    height: 4px;
+    right: 0;
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    width: 10%;
+    transition: .4s;
+    z-index: 11;
+}
+
+main {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 105px 6% 110px;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    max-width: 1100px;
+    animation: appear .5s ease;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(48px, 8vw, 85px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 25px;
+}
+
+h3 {
+    color: var(--cyan);
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.highlight {
+    color: var(--cyan);
+}
+
+.lead {
+    color: var(--muted);
+    font-size: 21px;
+    line-height: 1.8;
+}
+
+.team {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.member {
+    background: linear-gradient(145deg, #193c5c, #10233a);
+    border: 1px solid #42e8f555;
+    padding: 28px 15px;
+    border-radius: 18px;
+    text-align: center;
+    transition: .3s;
+}
+
+.member:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 35px #42e8f522;
+}
+
+.member strong {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.member span {
+    color: var(--cyan);
+}
+
+.card {
+    background: linear-gradient(145deg, #173653, #10243b);
+    border: 1px solid #ffffff20;
+    padding: 28px;
+    border-radius: 20px;
+    margin-top: 20px;
+}
+
+.card p, .card li {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+ul {
+    padding-left: 25px;
+    margin-top: 12px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+.component-image {
+    width: 100%;
+    max-width: 440px;
+    height: 270px;
+    object-fit: contain;
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 15px;
+    display: block;
+    margin: 0 auto 22px;
+    box-shadow: 0 15px 40px #0005;
+}
+
+.component-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.image-area {
+    background: linear-gradient(145deg, #153653, #09192c);
+    border: 1px solid #42e8f555;
+    border-radius: 22px;
+    padding: 25px;
+    text-align: center;
+}
+
+.image-caption {
+    color: var(--cyan);
+    font-size: 14px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 8px 14px;
+    border-radius: 30px;
+    background: #42e8f51c;
+    color: var(--cyan);
+    border: 1px solid #42e8f544;
+    margin: 6px 5px 0 0;
+    font-size: 13px;
+}
+
+.note {
+    border-left: 4px solid #ffd166;
+    background: #ffd16613;
+    padding: 15px 20px;
+    color: #ffe4a0;
+    border-radius: 10px;
+    margin-top: 20px;
+    line-height: 1.8;
+}
+
+.flow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 30px 0;
+    direction: ltr;
+}
+
+.flow span {
+    background: #173653;
+    border: 1px solid var(--cyan);
+    padding: 15px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.flow b {
+    color: var(--cyan);
+    font-size: 24px;
+}
+
+.controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 5%;
+    background: rgba(5,17,32,.96);
+    border-top: 1px solid #ffffff20;
+    z-index: 10;
+}
+
+button {
+    background: linear-gradient(90deg, var(--cyan), var(--blue));
+    color: #071426;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #42e8f544;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.footer-text {
+    color: #8fa9c5;
+    font-size: 13px;
+}
+
+.segment {
+    font-size: 100px;
+    font-weight: 900;
+    color: #ff5151;
+    text-shadow: 0 0 25px #ff2929;
+    font-family: Arial;
+}
+
+@media(max-width:750px) {
+    .team,
+    .component-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .component-image {
+        height: 220px;
+    }
+
+    .footer-text {
+        display: none;
+    }
+
+    main {
+        padding: 95px 5% 100px;
+    }
+}
+
+@media print {
+    header, .controls, .progress {
+        display: none;
+    }
+
+    .slide {
+        display: block !important;
+        page-break-after: always;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">DIGITAL ELECTRONICS</div>
+    <div class="counter" id="counter">01 / 10</div>
+</header>
+
+<div class="progress" id="progress"></div>
+
+<main>
+
+<!-- SLIDE 1: TEAM -->
+<section class="slide active">
+
+    <div class="eyebrow">ENGINEERING PROJECT PRESENTATION</div>
+
+    <h1>
+        <span class="highlight">UP / DOWN</span>
+        <br>COUNTER
+    </h1>
+
+    <p class="lead">
+        Digital Electronics Project
+        <br>
+        A Digital Counting System
+    </p>
+
+    <div class="team">
+
+        <div class="member">
+            <strong>Ahmed Abdelaziz</strong>
+            <span>ID: 255502</span>
+        </div>
+
+        <div class="member">
+            <strong>Mohamed Abdalhamed</strong>
+            <span>ID: 255062</span>
+        </div>
+
+        <div class="member">
+            <strong>Yosseff Ali</strong>
+            <span>ID: 255112</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SLIDE 2: INTRODUCTION -->
+<section class="slide">
+
+    <div class="eyebrow">01 / INTRODUCTION</div>
+
+    <h2>Project Overview</h2>
+
+    <div class="card">
+
+        <h3>What is an UP / DOWN Counter?</h3>
+
+        <p>
+            An UP / DOWN Counter is a digital electronic circuit
+            that counts numbers in two different directions.
+            It can increase or decrease its value according
+            to the input control signal.
+        </p>
+
+        <br>
+
+        <ul>
+            <li>UP Counting: Increases the number by one.</li>
+            <li>DOWN Counting: Decreases the number by one.</li>
+            <li>The output is displayed using a 7-Segment Display.</li>
+            <li>The 74LS192 performs decimal counting from 0 to 9.</li>
+        </ul>
+
+    </div>
+
+    <div class="note">
+        Main Idea: The circuit receives counting pulses,
+        processes the number, and displays the result.
+    </div>
+
+</section>
+
+
+<!-- SLIDE 3: IMPORTANCE -->
+<section class="slide">
+
+    <div class="eyebrow">02 / PROJECT IMPORTANCE</div>
+
+    <h2>Importance of the Project</h2>
+
+    <div class="component-layout">
+
+        <div class="card">
+
+            <h3>Educational Importance</h3>
+
+            <ul>
+                <li>Understanding digital logic circuits.</li>
+                <li>Learning how counters work.</li>
+                <li>Understanding Binary Coded Decimal (BCD).</li>
+                <li>Learning how integrated circuits operate.</li>
+                <li>Understanding digital display systems.</li>
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Real-Life Applications</h3>
+
+            <ul>
+                <li>People counting systems.</li>
+                <li>Product counting in factories.</li>
+                <li>Digital event counters.</li>
+                <li>Electronic control systems.</li>
+                <li>Industrial counting applications.</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SLIDE 4: POWER SUPPLY -->
+<section class="slide">
+
+    <div class="eyebrow">03 / COMPONENT 01</div>
+
+    <h2>Power Supply – 5V DC</h2>
+
+    <div class="component-layout">
+
+        <div class="image-area">
+
+            <img
+                class="component-image"
+                src="https://images.yampi.me/assets/stores/cerne-componentes-eletronicos/uploads/images/mini-fonte-acdc-5v-700ma-35w-bivolt-compacta-66fd489c21b59-large.png"
+                alt="5V DC Power Supply Module"
+            >
+
+            <div class="image-caption">
+                5V DC Power Supply Module
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Function</h3>
+
+            <p>
+                The power supply provides the electrical energy
+                required to operate all components in the circuit.
+            </p>
+
+            <br>
+
+            <h3>Importance</h3>
+
+            <ul>
+                <li>Provides a stable DC voltage.</li>
+                <li>Supplies power to the integrated circuits.</li>
+                <li>Provides the required operating voltage.</li>
+                <li>Allows the complete circuit to operate properly.</li>
+            </ul>
+
+            <span class="tag">DC Voltage</span>
+            <span class="tag">5 Volts</span>
+
+        </div>
+
+    </div>
+
+    <div class="note">
+        Important: The 74LS logic family normally operates
+        with a regulated 5V DC supply.
+    </div>
+
+</section>
+
+
+<!-- SLIDE 5: 74LS192 -->
+<section class="slide">
+
+    <div class="eyebrow">04 / COMPONENT 02</div>
+
+    <h2>IC 74LS192</h2>
+
+    <div class="component-layout">
+
+        <div class="image-area">
+
+            <img
+                class="component-image"
+                src="https://http2.mlstatic.com/D_NQ_NP_955283-MLM50909066977_072022-O.webp"
+                alt="74LS192 Counter IC"
+            >
+
+            <div class="image-caption">
+                SN74LS192 Integrated Circuit
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Function: UP / DOWN Counter</h3>
+
+            <p>
+                The 74LS192 is a synchronous BCD up/down counter.
+                It is the main component responsible for counting
+                numbers in the circuit.
+            </p>
+
+            <br>
+
+            <h3>Its Main Functions</h3>
+
+            <ul>
+                <li>UP: Increases the count by one.</li>
+                <li>DOWN: Decreases the count by one.</li>
+                <li>Produces a 4-bit BCD output.</li>
+                <li>Controls the current counting value.</li>
+            </ul>
+
+            <span class="tag">Synchronous Counter</span>
+            <span class="tag">BCD Output</span>
+
+        </div>
+
+    </div>
+
+    <div class="note">
+        Remember: The 74LS192 is responsible for counting,
+        not displaying the number.
+    </div>
+
+</section>
+
+
+<!-- SLIDE 6: 74LS47 -->
+<section class="slide">
+
+    <div class="eyebrow">05 / COMPONENT 03</div>
+
+    <h2>IC 74LS47</h2>
+
+    <div class="component-layout">
+
+        <div class="image-area">
+
+            <img
+                class="component-image"
+                src="https://cdn.awsli.com.br/600x700/2599/2599375/produto/2164703294bbf105a13.jpg"
+                alt="74LS47 Decoder IC"
+            >
+
+            <div class="image-caption">
+                SN74LS47 BCD Decoder
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Function: BCD to 7-Segment Decoder</h3>
+
+            <p>
+                The 74LS47 receives the BCD output from the
+                74LS192 and converts it into signals that
+                control the seven segments of the display.
+            </p>
+
+            <br>
+
+            <h3>Its Main Functions</h3>
+
+            <ul>
+                <li>Receives 4-bit BCD input.</li>
+                <li>Converts BCD into seven output signals.</li>
+                <li>Controls segments A, B, C, D, E, F and G.</li>
+                <li>Works with a Common Anode display.</li>
+            </ul>
+
+            <span class="tag">BCD Decoder</span>
+            <span class="tag">Display Driver</span>
+
+        </div>
+
+    </div>
+
+    <div class="note">
+        The 74LS47 does not count numbers.
+        It only converts the BCD input into display signals.
+    </div>
+
+</section>
+
+
+<!-- SLIDE 7: DISPLAY -->
+<section class="slide">
+
+    <div class="eyebrow">06 / COMPONENT 04</div>
+
+    <h2>7-Segment Display</h2>
+
+    <div class="component-layout">
+
+        <div class="image-area">
+
+            <img
+                class="component-image"
+                src="https://i.ebayimg.com/images/g/p2kAAOSwjIJkBfn0/s-l1200.jpg"
+                alt="Red Seven Segment Display"
+            >
+
+            <div class="image-caption">
+                Single Digit Common Anode Display
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Function: Number Display</h3>
+
+            <p>
+                The 7-Segment Display is an electronic
+                component used to display numbers visually.
+                It consists of seven LED segments.
+            </p>
+
+            <br>
+
+            <h3>Its Main Functions</h3>
+
+            <ul>
+                <li>Displays numbers from 0 to 9.</li>
+                <li>Uses seven LED segments.</li>
+                <li>Each segment is named from A to G.</li>
+                <li>Displays the output of the counter.</li>
+            </ul>
+
+            <span class="tag">LED Display</span>
+            <span class="tag">Common Anode</span>
+
+        </div>
+
+    </div>
+
+    <div class="note">
+        A Common Anode display has its common anode
+        connected to the positive supply.
+        The 74LS47 provides active-low segment outputs.
+    </div>
+
+</section>
+
+
+<!-- SLIDE 8: WORKING -->
+<section class="slide">
+
+    <div class="eyebrow">07 / WORKING PRINCIPLE</div>
+
+    <h2>How Does the Circuit Work?</h2>
+
+    <div class="card">
+
+        <h3>System Block Diagram</h3>
+
+        <div class="flow">
+            <span>UP / DOWN Input</span>
+            <b>→</b>
+            <span>74LS192</span>
+            <b>→</b>
+            <span>BCD</span>
+            <b>→</b>
+            <span>74LS47</span>
+            <b>→</b>
+            <span>Display</span>
+        </div>
+
+        <h3>Working Steps</h3>
+
+        <ul>
+            <li>
+                First, the power supply provides 5V DC
+                to the complete circuit.
+            </li>
+
+            <li>
+                The user sends a counting pulse to the UP
+                or DOWN input.
+            </li>
+
+            <li>
+                The 74LS192 updates the counting value.
+            </li>
+
+            <li>
+                The counter sends the new value as BCD data.
+            </li>
+
+            <li>
+                The 74LS47 converts the BCD data into
+                seven display signals.
+            </li>
+
+            <li>
+                Finally, the 7-Segment Display shows
+                the new number.
+            </li>
+        </ul>
+
+    </div>
+
+</section>
+
+
+<!-- SLIDE 9: QUESTIONS -->
+<section class="slide">
+
+    <div class="eyebrow">08 / DISCUSSION</div>
+
+    <h2>Expected Discussion Questions</h2>
+
+    <div class="card">
+
+        <h3>1. What is BCD?</h3>
+
+        <p>
+            BCD stands for Binary Coded Decimal.
+            It represents each decimal digit using four binary bits.
+        </p>
+
+        <br>
+
+        <h3>2. What is the function of 74LS192?</h3>
+
+        <p>
+            It performs synchronous decimal up and down counting.
+        </p>
+
+        <br>
+
+        <h3>3. What is the function of 74LS47?</h3>
+
+        <p>
+            It converts BCD input into seven-segment display signals.
+        </p>
+
+        <br>
+
+        <h3>4. What is Common Anode?</h3>
+
+        <p>
+            It is a display configuration in which all LED
+            anodes are connected to a common positive supply.
+        </p>
+
+        <br>
+
+        <h3>5. What happens when UP is activated?</h3>
+
+        <p>
+            The counter increases its value by one
+            when a valid counting pulse is received.
+        </p>
+
+        <br>
+
+        <h3>6. What is the difference between the two ICs?</h3>
+
+        <p>
+            The 74LS192 counts numbers, while the 74LS47
+            converts the count into display signals.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SLIDE 10: THANK YOU -->
+<section class="slide">
+
+    <div class="eyebrow">END OF PRESENTATION</div>
+
+    <h1>
+        THANK
+        <br>
+        <span class="highlight">YOU!</span>
+    </h1>
+
+    <p class="lead">
+        Thank you for your attention.
+        <br>
+        Do you have any questions?
+    </p>
+
+    <div class="team">
+
+        <div class="member">
+            <strong>Ahmed Abdelaziz</strong>
+            <span>255502</span>
+        </div>
+
+        <div class="member">
+            <strong>Mohamed Abdalhamed</strong>
+            <span>255062</span>
+        </div>
+
+        <div class="member">
+            <strong>Yosseff Ali</strong>
+            <span>255112</span>
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- NAVIGATION -->
+<div class="controls">
+
+    <button id="prev" onclick="move(-1)">
+        ← Previous
+    </button>
+
+    <span class="footer-text">
+        Use keyboard arrows to navigate
+    </span>
+
+    <button id="next" onclick="move(1)">
+        Next →
+    </button>
+
+</div>
+
+
+<script>
+
+let currentSlide = 0;
+
+const slides = document.querySelectorAll(".slide");
+
+function showSlide(index) {
+
+    if(index < 0 || index >= slides.length) return;
+
+    slides[currentSlide].classList.remove("active");
+
+    currentSlide = index;
+
+    slides[currentSlide].classList.add("active");
+
+    document.getElementById("counter").innerText =
+        String(currentSlide + 1).padStart(2, "0") +
+        " / " +
+        String(slides.length).padStart(2, "0");
+
+    document.getElementById("progress").style.width =
+        ((currentSlide + 1) / slides.length * 100) + "%";
+
+    document.getElementById("prev").disabled =
+        currentSlide === 0;
+
+    document.getElementById("next").innerText =
+        currentSlide === slides.length - 1
+        ? "Restart ↻"
+        : "Next →";
+}
+
+function move(direction) {
+
+    if(currentSlide === slides.length - 1 && direction === 1) {
+        showSlide(0);
+        return;
+    }
+
+    showSlide(currentSlide + direction);
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if(event.key === "ArrowRight") {
+        move(1);
+    }
+
+    if(event.key === "ArrowLeft") {
+        move(-1);
+    }
+
+});
+
+showSlide(0);
+
+</script>
+
+</body>
+</html>
